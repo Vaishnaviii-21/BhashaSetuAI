@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from components.ui import apply_style
+from components.speak import listen_button
 from components.voice import voice_question
 from navigation import PAGES
 from services.translation_service import t
@@ -50,9 +51,11 @@ def show():
         st.session_state["messages"] = []
     messages = st.session_state.setdefault("messages", [])
     used = st.session_state.get("used", 0)
-    for m in messages:
+    for number, m in enumerate(messages):
         with st.chat_message("user" if m["role"] == "user" else "assistant"):
             st.markdown(m["text"])
+            if m["role"] == "model":
+                listen_button(m["text"], number)
 
     if used >= LIMIT:
         st.info(t("chat_limit"))

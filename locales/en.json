@@ -81,5 +81,7 @@
   "chat_limit": "You have used all 5 guest questions.",
   "voice_label": "Tap the mic and speak",
   "voice_check": "Check your words",
-  "voice_send": "Send"
+  "voice_send": "Send",
+  "listen_label": "Listen",
+  "listen_hindi": "Read in a Hindi voice"
 }
