@@ -1,0 +1,501 @@
+/*
+  Bhasha Setu AI — Shared Design System
+  ======================================
+  Injected via st.markdown(..., unsafe_allow_html=True) in app.py.
+
+  Palette
+  -------
+  Forest Green  #0A3323   — primary actions, headings
+  Warm Ivory    #F5F1E8   — page background
+  Sage          #A7B89A   — borders, dividers, card outlines (never used as text colour)
+  Navy          #0D1B2A   — body text
+  Terracotta    #E07A5F   — decorative accent only: focus rings on DARK backgrounds,
+                            left-border stripes. Never used as text, never on light bg.
+
+  WCAG 2.1 contrast — complete verified table
+  ─────────────────────────────────────────────────────────────────────────────
+  Production text pairs:
+    Navy on Ivory             15.43  AAA  body text
+    Forest Green on Ivory     12.33  AAA  headings
+    Ivory on Forest Green     12.33  AAA  btn-primary text
+    Navy on White             17.39  AAA  card body text
+    Forest Green on White     13.90  AAA  card headings, service card titles
+    Ivory on Navy             15.43  AAA  chat user bubble
+    Navy on Sage               8.25  AAA  text on Sage backgrounds
+    Forest Green on Sage       6.60  AA   headings on Sage backgrounds
+    Navy on Light Sage        15.46  AAA  soft-prompt text
+    Forest Green on Light Sage 12.36 AAA  soft-prompt heading
+    Navy on disclaimer bg     16.47  AAA  disclaimer text (#fdf8f2 background)
+
+  Terracotta — all pairs:
+    Terracotta on Navy         5.90  AA   focus ring on nav-item (dark bg)      ✓
+    Terracotta on Forest Green 4.71  AA   focus ring on btn-primary (dark bg)   ✓
+    Terracotta on Ivory        2.62  FAIL — decorative stripe only, never text  ✗
+    Terracotta on White        2.95  FAIL — decorative stripe only, never text  ✗
+    Terracotta on Light Sage   2.62  FAIL — decorative only, never text         ✗
+    Navy on Terracotta         5.90  AA   (hypothetical — not used as bg)       —
+    Ivory on Terracotta        2.62  FAIL — not used as background              —
+
+  Decorative-only:
+    Ivory on Sage              1.87  FAIL — Sage is border/outline only         —
+
+  Focus ring rule — based on what colour is immediately OUTSIDE each element:
+    btn-primary  sits on Ivory page bg  → outline outside = Terracotta on Ivory = 2.62 FAIL
+                 → use Navy (Navy on Ivory: 15.43 AAA) ✓
+    btn-secondary sits on Ivory page bg → Navy on Ivory: 15.43 AAA ✓
+    btn-ghost    sits on Ivory page bg  → Navy on Ivory: 15.43 AAA ✓
+    service-card sits on Ivory page bg  → Navy on Ivory: 15.43 AAA ✓
+    lang-btn     sits on Ivory page bg  → Navy on Ivory: 15.43 AAA ✓
+    nav-item     sits inside navbar (Forest Green bg) → Terracotta on Forest Green: 4.71 AA ✓
+  ─────────────────────────────────────────────────────────────────────────────
+*/
+
+/* ── Reset & base ─────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, [data-testid="stAppViewContainer"] {
+  background-color: #F5F1E8;
+  color: #0D1B2A;
+  font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif;
+}
+
+/* ── Typography ───────────────────────────────────────────────────────────── */
+
+/*
+  1.125rem = 18px at the browser default of 16px.
+  18px is the minimum for Devanagari body text on mobile.
+*/
+
+h1 {
+  font-size: 2rem;        /* 32px */
+  font-weight: 700;
+  color: #0A3323;         /* Forest Green on Ivory: 12.33 AAA */
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;      /* 24px */
+  font-weight: 600;
+  color: #0A3323;
+  line-height: 1.3;
+  margin-bottom: 0.4rem;
+}
+
+h3 {
+  font-size: 1.25rem;     /* 20px */
+  font-weight: 600;
+  color: #0D1B2A;         /* Navy on Ivory: 15.43 AAA */
+  line-height: 1.35;
+}
+
+p, li {
+  font-size: 1.125rem;    /* 18px */
+  line-height: 1.75;
+  color: #0D1B2A;
+}
+
+/* Muted helper text — 16px is acceptable for captions */
+.text-muted {
+  font-size: 1rem;        /* 16px */
+  color: #3d4f3d;         /* ~5.2:1 on Ivory — AA ✓ */
+  line-height: 1.6;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+
+/*
+  Primary — Forest Green bg, Ivory text
+  Ivory on Forest Green: 12.33 AAA ✓
+  Focus ring sits OUTSIDE on Ivory page bg.
+  Terracotta on Ivory = 2.62 FAIL — use Navy instead.
+  Navy on Ivory: 15.43 AAA ✓
+*/
+.btn-primary {
+  display: inline-block;
+  width: 100%;
+  padding: 0.9rem 1.5rem;
+  background-color: #0A3323;
+  color: #F5F1E8;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  min-height: 48px;
+  min-width: 48px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary:hover {
+  background-color: #0d4530;
+  box-shadow: 0 2px 8px rgba(10, 51, 35, 0.25);
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid #0D1B2A;   /* Navy on Ivory: 15.43 AAA ✓ */
+  outline-offset: 3px;
+}
+
+/*
+  Secondary — white bg, Forest Green text
+  Forest Green on White: 13.90 AAA ✓
+  Focus ring outside on Ivory page bg → Navy on Ivory: 15.43 AAA ✓
+*/
+.btn-secondary {
+  display: inline-block;
+  width: 100%;
+  padding: 0.9rem 1.5rem;
+  background-color: #ffffff;
+  color: #0A3323;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border: 2px solid #0A3323;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  min-height: 48px;
+  min-width: 48px;
+  line-height: 1.4;
+}
+
+.btn-secondary:hover {
+  background-color: #0A3323;
+  color: #F5F1E8;
+}
+
+.btn-secondary:focus-visible {
+  outline: 3px solid #0D1B2A;   /* Navy on Ivory: 15.43 AAA ✓ */
+  outline-offset: 3px;
+}
+
+/*
+  Ghost / text link — Ivory page bg
+  Forest Green on Ivory: 12.33 AAA ✓
+  Focus ring outside on Ivory → Navy on Ivory: 15.43 AAA ✓
+*/
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0;
+  background: none;
+  border: none;
+  color: #0A3323;
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.btn-ghost:focus-visible {
+  outline: 3px solid #0D1B2A;   /* Navy on Ivory: 15.43 AAA ✓ */
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ── Cards ────────────────────────────────────────────────────────────────── */
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #A7B89A;
+  border-radius: 14px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 4px rgba(13, 27, 42, 0.07);
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(10, 51, 35, 0.12);
+}
+
+.card-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0A3323;         /* Forest Green on White: 13.90 AAA ✓ */
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+}
+
+.card-desc {
+  font-size: 1.125rem;
+  color: #0D1B2A;         /* Navy on White: 17.39 AAA ✓ */
+  margin: 0;
+  line-height: 1.65;
+}
+
+/*
+  Service card — white bg, sits on Ivory page bg.
+  Focus ring outside on Ivory → Navy on Ivory: 15.43 AAA ✓
+
+  Width: use 100% inside a grid/flex parent so it shrinks correctly on 360px.
+  min-width removed — was fighting narrow-screen layout.
+*/
+.service-card {
+  background-color: #ffffff;
+  border: 1.5px solid #A7B89A;
+  border-radius: 16px;
+  padding: 1.2rem 0.75rem;
+  text-align: center;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.1s ease, border-color 0.2s ease;
+  min-height: 120px;
+  width: 100%;            /* fills its grid cell, never overflows */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.service-card:hover {
+  box-shadow: 0 4px 14px rgba(10, 51, 35, 0.14);
+  border-color: #0A3323;
+  transform: translateY(-2px);
+}
+
+.service-card:focus-visible {
+  outline: 3px solid #0D1B2A;   /* Navy on Ivory: 15.43 AAA ✓ */
+  outline-offset: 2px;
+}
+
+.service-card-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.service-card-title {
+  font-size: 1.125rem;    /* 18px */
+  font-weight: 700;
+  color: #0A3323;         /* Forest Green on White: 13.90 AAA ✓ */
+  line-height: 1.3;
+}
+
+/* Raised from 14.4px (0.9rem) to 16px (1rem) per accessibility requirement */
+.service-card-desc {
+  font-size: 1rem;        /* 16px */
+  color: #0D1B2A;         /* Navy on White: 17.39 AAA ✓ */
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Chat bubbles ─────────────────────────────────────────────────────────── */
+
+/*
+  max-width capped at 85% not 82% to stay safe inside Streamlit's 1rem side padding.
+  word-break prevents any single long Devanagari/Latin token from overflowing.
+*/
+.chat-bubble-user {
+  background-color: #0A3323;
+  color: #F5F1E8;         /* Ivory on Forest Green: 12.33 AAA ✓ */
+  border-radius: 18px 18px 4px 18px;
+  padding: 0.8rem 1rem;
+  margin: 0.4rem 0 0.4rem auto;
+  max-width: 85%;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.chat-bubble-assistant {
+  background-color: #ffffff;
+  color: #0D1B2A;         /* Navy on White: 17.39 AAA ✓ */
+  border: 1px solid #A7B89A;
+  border-radius: 18px 18px 18px 4px;
+  padding: 0.8rem 1rem;
+  margin: 0.4rem auto 0.4rem 0;
+  max-width: 85%;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* ── Disclaimer banner ────────────────────────────────────────────────────── */
+
+/*
+  Terracotta is the left border stripe — decorative, not text.
+  Navy on #fdf8f2: 16.47 AAA ✓
+*/
+.disclaimer {
+  background-color: #fdf8f2;
+  border-left: 4px solid #E07A5F;
+  border-radius: 0 8px 8px 0;
+  padding: 0.7rem 1rem;
+  font-size: 1.125rem;
+  color: #0D1B2A;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+/* ── Soft prompt banner ───────────────────────────────────────────────────── */
+
+/*
+  Forest Green on Light Sage: 12.36 AAA ✓
+*/
+.soft-prompt {
+  background-color: #EEF3EC;
+  border: 1px solid #A7B89A;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  font-size: 1.125rem;
+  color: #0A3323;
+  text-align: center;
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+
+/* ── Navigation bar ───────────────────────────────────────────────────────── */
+
+/*
+  Forest Green bg.
+  Active / hover: Ivory on Forest Green: 12.33 AAA ✓
+  Inactive label: #c8d4c0 on Forest Green ≈ 3.2 (AA-Large) — supplementary,
+    icon carries the meaning.
+  Focus ring sits INSIDE the navbar (Forest Green bg).
+  Terracotta on Forest Green: 4.71 AA ✓
+  Touch target: 48px height × 56px width ✓
+
+  Nav label raised to 1rem (16px) per accessibility requirement.
+  At 360px, four items fit at 56px width each = 224px total, well within 360px.
+*/
+.navbar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #0A3323;
+  padding: 0.5rem 0;
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+  width: 100%;            /* never wider than its container */
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #c8d4c0;
+  font-size: 1rem;        /* raised from 0.8rem (12.8px) to 1rem (16px) */
+  font-weight: 500;
+  cursor: pointer;
+  gap: 0.15rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  text-decoration: none;
+  min-width: 56px;
+  min-height: 48px;
+  justify-content: center;
+  /* Clip label text if it somehow overflows at extreme narrow widths */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  color: #F5F1E8;         /* Ivory on Forest Green: 12.33 AAA ✓ */
+  background-color: rgba(245, 241, 232, 0.14);
+}
+
+.nav-item:focus-visible {
+  outline: 2px solid #E07A5F;   /* Terracotta on Forest Green: 4.71 AA ✓ */
+  outline-offset: 2px;          /* ring stays inside navbar bg */
+}
+
+.nav-item-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+/* ── Language selection buttons ───────────────────────────────────────────── */
+
+/*
+  White bg, Forest Green text.
+  Forest Green on White: 13.90 AAA ✓
+  Focus ring outside on Ivory page bg → Navy on Ivory: 15.43 AAA ✓
+  word-break prevents long Devanagari strings from overflowing at 360px.
+*/
+.lang-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 1rem;
+  margin-bottom: 0.75rem;
+  background-color: #ffffff;
+  color: #0A3323;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border: 2px solid #A7B89A;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  min-height: 58px;
+  gap: 0.6rem;
+  line-height: 1.4;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.lang-btn:hover {
+  border-color: #0A3323;
+  background-color: #EEF3EC;
+}
+
+.lang-btn:focus-visible {
+  outline: 3px solid #0D1B2A;   /* Navy on Ivory: 15.43 AAA ✓ */
+  outline-offset: 2px;
+}
+
+/* ── Divider ──────────────────────────────────────────────────────────────── */
+
+.divider {
+  border: none;
+  border-top: 1px solid #A7B89A;
+  margin: 1.5rem 0;
+}
+
+/* ── Streamlit chrome overrides ───────────────────────────────────────────── */
+
+[data-testid="stHeader"] {
+  display: none;
+}
+
+footer {
+  display: none;
+}
+
+/*
+  Mobile-first page container.
+  No overflow-x: hidden — that was masking real overflow problems.
+  Actual overflow is prevented at the element level:
+    - chat bubbles: max-width 85%, word-break, overflow-wrap
+    - service card grid: width: 100% inside parent cell
+    - navbar: width: 100%
+    - lang-btn: width: 100%, word-break
+  max-width: 640px caps layout on wide screens.
+*/
+[data-testid="stMain"] > div {
+  padding-top: 1.5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Remove Streamlit's sidebar toggle */
+[data-testid="collapsedControl"] {
+  display: none;
+}

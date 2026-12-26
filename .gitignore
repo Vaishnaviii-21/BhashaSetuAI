@@ -1,0 +1,35 @@
+# ── Credentials and secrets ───────────────────────────────────────────────────
+# Never commit real API keys, tokens, or service account files.
+
+.env
+.streamlit/secrets.toml
+
+# Firebase service account JSON files (any naming convention)
+*firebase*.json
+*service_account*.json
+*serviceAccount*.json
+firebase-adminsdk*.json
+
+# ── Python ────────────────────────────────────────────────────────────────────
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pyw
+
+# ── Virtual environment ───────────────────────────────────────────────────────
+
+.venv/
+venv/
+env/
+
+# ── OS files ──────────────────────────────────────────────────────────────────
+
+.DS_Store
+Thumbs.db
+
+# ── IDE folders ───────────────────────────────────────────────────────────────
+
+.vscode/
+.idea/
