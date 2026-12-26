@@ -1,116 +1,48 @@
 # Bhasha Setu AI
 
-A multilingual AI-powered assistant that helps rural citizens, elderly people, and people with low literacy understand and access Indian government services.
+Government services explained in simple language, by text or voice.
 
----
+**Live demo:** https://bhashasetuai-nwwrhwaa8m9ajaxmroitpi.streamlit.app
 
-## What it does
+> This is a hackathon prototype and an AI assistant. It is not an official government service.
 
-- Explains government schemes in plain, simple language.
-- Guides users step-by-step through application and complaint processes.
-- Supports English, Hindi, Bhojpuri, Awadhi, and Braj Bhasha.
-- Works with text and voice input.
-- Saves conversation history for logged-in users.
+## Problem
+Many rural, elderly and first-time smartphone users find government portals hard to read and use.
 
----
+## Features
+- Language choice: English, Hindi, Bhojpuri, Awadhi, Braj Bhasha
+- Six services: ration card, pension, Aadhaar, health, agriculture, complaints
+- Ask by typing or voice
+- Listen to answers
+- Official website button for each service
+- Guest use, limited to 5 questions per session
 
-## Target users
-
-Rural and semi-urban citizens of Uttar Pradesh, particularly those with limited reading skills or low digital literacy. The interface is designed for first-time smartphone users.
-
----
-
-## Disclaimer
-
-Bhasha Setu AI is an independent AI assistant. It is not affiliated with any government department and cannot guarantee scheme eligibility or outcomes.
-
----
-
-## Running the app locally
-
-**1. Clone the repository**
-
-```bash
-git clone <repo-url>
-cd BhashaSetuAI
-```
-
-**2. Create a virtual environment**
-
-```bash
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# macOS / Linux
-source .venv/bin/activate
-```
-
-**3. Install dependencies**
-
-```bash
-pip install -r requirements.txt
-```
-
-**4. Set up environment variables**
-
-```bash
-cp .env.example .env
-# Edit .env and fill in real values (Stage 2 onwards)
-```
-
-**5. Run the app**
-
-```bash
-streamlit run app.py
-```
-
----
-
-## Project structure
-
-```
-BhashaSetuAI/
-├── app.py                  Entry point — routing via st.navigation
-├── .streamlit/
-│   └── config.toml         Theme and server settings
-├── assets/
-│   ├── styles.css          Shared design system CSS
-│   └── logo.png            App logo
-├── pages/                  One file per screen
-├── components/             Reusable UI components
-├── services/               External API and database calls
-├── locales/                UI strings per language (JSON)
-└── config/                 Backend SDK configuration (Stage 2)
-```
-
----
-
-## Build stages
-
-**Stage 1 — Visual frontend** (current)
-All screens built and reviewed with static placeholder content.
-
-**Stage 2 — Backend integration**
-Firebase Authentication, Gemini AI, Firestore conversation history.
-
----
-
-## Languages
-
-| Language | Code | Region |
-|---|---|---|
-| English | en | Default |
-| Hindi | hi | Uttar Pradesh |
-| Bhojpuri | bho | Eastern UP |
-| Awadhi | awa | Central UP |
-| Braj Bhasha | braj | Western UP |
-
----
+## How it works
+User → Streamlit app → Google Gemini (answers and speech to text) → simple answer → gTTS (read aloud)
 
 ## Tech stack
+Python, Streamlit, Google Gemini API, gTTS, JSON localization
 
-- **Framework:** Python + Streamlit
-- **Authentication:** Firebase Auth (JS SDK + Admin SDK) — Stage 2
-- **AI:** Google Gemini API — Stage 2
-- **Database:** Firebase Firestore — Stage 2
-- **Voice:** Web Speech API — Stage 2
+## Run locally
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+Create a `.env` file containing:
+```
+GEMINI_API_KEY=your_key_here
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+## Deployment
+Deployed on Streamlit Community Cloud. The API key is stored in Streamlit Secrets.
+
+## Limitations
+- AI answers are not verified. Please confirm them on official websites.
+- Bhojpuri, Awadhi and Braj need native-speaker review. Some screen text is in Hindi, and they are read in a Hindi voice.
+- Voice recordings and answer text are sent to Google for processing.
+
+## Future work
+Verified information from official sources, Google and phone login, conversation history, and testing with real users.
