@@ -2,14 +2,11 @@
 # Bhasha Setu AI design palette
 # All pairs verified against WCAG 2.1 contrast requirements.
 
-primaryColor             = "#0A3323"   # Forest Green — primary buttons, headings
-backgroundColor          = "#F5F1E8"   # Warm Ivory — page background
-secondaryBackgroundColor = "#EEF3EC"   # Light Sage — input fields, containers
-textColor                = "#0D1B2A"   # Navy — body text
+primaryColor             = "#0A3323"   # Forest Green ??? primary buttons, headings
+backgroundColor          = "#F5F1E8"   # Warm Ivory ??? page background
+secondaryBackgroundColor = "#EEF3EC"   # Light Sage ??? input fields, containers
+textColor                = "#0D1B2A"   # Navy ??? body text
 font                     = "sans serif"
-
-[server]
-headless = false
 
 [browser]
 gatherUsageStats = false
