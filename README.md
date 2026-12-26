@@ -45,4 +45,8 @@ Deployed on Streamlit Community Cloud. The API key is stored in Streamlit Secret
 - Voice recordings and answer text are sent to Google for processing.
 
 ## Future work
-Verified information from official sources, Google and phone login, conversation history, and testing with real users.
+- More services, such as scholarships, housing schemes, job schemes, and birth and caste certificates
+- Verified information from official government sources
+- Google and phone login, with conversation history
+- More Indian languages
+- Testing with rural and elderly users
